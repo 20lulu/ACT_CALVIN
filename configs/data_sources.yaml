@@ -1,0 +1,27 @@
+source:
+  hf_repo_id: xiaoma26/calvin-lerobot
+  revision: main
+
+environments:
+  A:
+    repo_id: local/calvin_env_a
+    hf_subdir: splitA
+    local_root: data/processed/calvin_env_a_lerobot
+  B:
+    repo_id: local/calvin_env_b
+    hf_subdir: splitB
+    local_root: data/processed/calvin_env_b_lerobot
+  C:
+    repo_id: local/calvin_env_c
+    hf_subdir: splitC
+    local_root: data/processed/calvin_env_c_lerobot
+  D:
+    repo_id: local/calvin_env_d
+    hf_subdir: splitD
+    local_root: data/processed/calvin_env_d_lerobot
+
+derived:
+  ABC:
+    repo_id: local/calvin_env_abc
+    local_root: data/processed/calvin_env_abc_lerobot
+    members: [A, B, C]

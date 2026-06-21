@@ -1,0 +1,35 @@
+experiment:
+  name: act_env_abc
+  command_log: outputs/logs/train_env_abc_command.txt
+
+train:
+  entrypoint: lerobot-train
+
+lerobot_args:
+  dataset.repo_id: local/calvin_env_abc
+  dataset.root: data/processed/calvin_env_abc_lerobot
+  policy.type: act
+  output_dir: outputs/checkpoints/act_env_abc
+  job_name: act_env_abc
+  policy.device: cuda
+  policy.push_to_hub: false
+  policy.repo_id: null
+  wandb.enable: true
+  wandb.project: ACT_CrossEnv
+  steps: 100000
+  batch_size: 8
+  log_freq: 100
+  save_freq: 10000
+  eval_freq: 5000
+  policy.optimizer_lr: 0.0001
+  policy.chunk_size: 100
+  policy.n_action_steps: 100
+  policy.vision_backbone: resnet18
+  policy.n_encoder_layers: 4
+  policy.n_decoder_layers: 1
+  policy.use_vae: true
+  seed: 42
+
+notes:
+  data: CALVIN Env A + Env B + Env C
+  keep_same_as_baseline: true
